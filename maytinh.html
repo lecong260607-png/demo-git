@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Máy Tính Cơ Bản</title>
+    <style>
+        /* CSS cơ bản để chỉnh kích thước cho dễ nhìn */
+        .khung-may-tinh {
+            width: 220px;
+            margin: 50px auto; /* Căn giữa màn hình */
+            padding: 15px;
+            border: 1px solid black;
+            text-align: center;
+        }
+        #manHinh {
+            width: 190px;
+            height: 35px;
+            font-size: 20px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="khung-may-tinh">
+        <!-- Ô hiển thị số và kết quả -->
+        <input type="text" id="manHinh" readonly>
+        <br>
+
+        <!-- Hàng nút 1 -->
+        <button onclick="nhap('7')">7</button>
+        <button onclick="nhap('8')">8</button>
+        <button onclick="nhap('9')">9</button>
+        <button onclick="nhap('/')">/</button>
+        <br>
+
+        <!-- Hàng nút 2 -->
+        <button onclick="nhap('4')">4</button>
+        <button onclick="nhap('5')">5</button>
+        <button onclick="nhap('6')">6</button>
+        <button onclick="nhap('*')">*</button>
+        <br>
+
+        <!-- Hàng nút 3 -->
+        <button onclick="nhap('1')">1</button>
+        <button onclick="nhap('2')">2</button>
+        <button onclick="nhap('3')">3</button>
+        <button onclick="nhap('-')">-</button>
+        <br>
+
+        <!-- Hàng nút 4 -->
+        <button onclick="xoa()">C</button>
+        <button onclick="nhap('0')">0</button>
+        <button onclick="tinh()">=</button>
+        <button onclick="nhap('+')">+</button>
+    </div>
+
+    <script>
+        // Lấy thẻ input màn hình để điều khiển
+        let manHinh = document.getElementById("manHinh");
+
+        // Hàm thêm số hoặc dấu phép tính vào màn hình
+        function nhap(giaTri) {
+            manHinh.value = manHinh.value + giaTri;
+        }
+
+        // Hàm xóa trắng màn hình khi bấm nút C
+        function xoa() {
+            manHinh.value = "";
+        }
+
+        // Hàm tính kết quả khi bấm dấu =
+        function tinh() {
+            try {
+                // Hàm eval() tự động tính toán chuỗi phép tính trên màn hình
+                manHinh.value = eval(manHinh.value);
+            } catch {
+                manHinh.value = "Lỗi phép tính";
+            }
+        }
+    </script>
+
+</body>
+</html>
